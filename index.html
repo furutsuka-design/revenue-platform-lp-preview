@@ -1,0 +1,2676 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revenue Platform | ホットリードが、毎日届く。</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23004160'/%3E%3Ctext x='50' y='62' font-family='Helvetica' font-size='42' font-weight='700' fill='white' text-anchor='middle'%3ERP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mm-navy: #004160;
+  --mm-deep-navy: #2d7a9e;       /* 現行サイト準拠：ボタンhover等 */
+  --mm-navy-deep: #2d7a9e;       /* 旧名エイリアス（互換用）*/
+  --mm-gray: #5c5c60;            /* 現行サイト準拠 */
+  --mm-light-gray: #8b8c8f;      /* 現行サイト準拠 */
+  --mm-pale-gray: #d9d9d9;
+  --mm-off-white: #efefef;       /* 現行サイトの主背景 */
+  --mm-light-beige: #efefef;
+  --mm-light-beige-bright: #f0f4f7;
+  --mm-turquoise: #3a8fb7;
+  --mm-pale-navy: #8ca3bd;
+  --mm-red: #bf6766;
+  --mm-sky: #b8e6fe;             /* Hero グラデ・サブコピー用 */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  color: var(--mm-navy);
+  line-height: 1.7;
+  background: var(--mm-off-white);
+  font-size: 16px;
+}
+
+a { color: var(--mm-turquoise); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ============ Banner ============ */
+.demo-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1001;
+  background: #1c3a4a;
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+  padding: 7px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ============ Nav ============ */
+.nav {
+  position: fixed;
+  top: 31px;
+  left: 0;
+  right: 0;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  z-index: 1000;
+  padding: 18px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.4s ease;
+}
+.nav.scrolled {
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--mm-pale-gray);
+  padding: 12px 32px;
+  box-shadow: 0 2px 12px rgba(0,65,96,0.06);
+}
+.nav-logo { font-weight: 700; color: white; font-size: 18px; letter-spacing: -0.01em; transition: color 0.4s; }
+.nav.scrolled .nav-logo { color: var(--mm-navy); }
+.nav-menu { display: flex; gap: 26px; align-items: center; font-size: 14px; }
+.nav-menu a { color: rgba(255,255,255,0.65); transition: color 0.3s; font-weight: 500; }
+.nav-menu a:hover { color: var(--mm-turquoise); text-decoration: none; }
+.nav.scrolled .nav-menu a { color: var(--mm-navy); }
+.nav.scrolled .nav-menu a:hover { color: var(--mm-turquoise); }
+.nav-cta {
+  background: var(--mm-turquoise);
+  color: white !important;
+  padding: 9px 20px;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+.nav-cta:hover { background: var(--mm-deep-navy); text-decoration: none; }
+.nav.scrolled .nav-cta { background: var(--mm-navy); }
+.nav.scrolled .nav-cta:hover { background: var(--mm-deep-navy); }
+.nav-cta-apply {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.4);
+}
+.nav-cta-apply:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--mm-turquoise);
+  text-decoration: none;
+}
+.nav.scrolled .nav-cta-apply {
+  background: transparent;
+  border-color: var(--mm-navy);
+  color: var(--mm-navy) !important;
+}
+.nav.scrolled .nav-cta-apply:hover {
+  background: var(--mm-navy);
+  color: white !important;
+}
+
+/* ============ Hero ============ */
+.hero {
+  position: relative;
+  padding: 170px 32px 90px;
+  text-align: center;
+  background: var(--mm-navy);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, rgba(58,143,183,0.18), transparent),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(140,163,189,0.12), transparent);
+  pointer-events: none;
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(58,143,183,0.3);
+  background: rgba(58,143,183,0.15);
+  color: var(--mm-sky);
+  border-radius: 9999px;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mm-turquoise);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.hero h1 {
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+  color: white;
+}
+.hero h1 .grad {
+  background: linear-gradient(to right, var(--mm-sky), var(--mm-turquoise));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  font-size: 24px;
+  color: var(--mm-sky);
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+.hero-supp {
+  color: rgba(255,255,255,0.8);
+  max-width: 640px;
+  margin: 0 auto 40px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.9;
+}
+.hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+/* Hero内のボタン（濃紺背景向け） */
+.hero-cta .btn-secondary,
+.hero-cta .btn-ghost {
+  background: transparent;
+  color: white !important;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.hero-cta .btn-secondary:hover,
+.hero-cta .btn-ghost:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.5);
+}
+.hero-cta .btn-primary {
+  background: var(--mm-turquoise);
+  box-shadow: 0 8px 24px rgba(58,143,183,0.25);
+}
+.hero-cta .btn-primary:hover { background: var(--mm-deep-navy); }
+.hero-note {
+  color: rgba(255,255,255,0.55);
+  font-size: 14px;
+  margin-top: 24px;
+  font-weight: 500;
+}
+.btn {
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: inline-block;
+  text-align: center;
+}
+.btn { border-radius: 12px; }
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--mm-turquoise); color: white !important; }
+.btn-primary:hover { background: var(--mm-deep-navy); text-decoration: none; }
+.btn-secondary { background: white; color: var(--mm-navy) !important; border: 1.5px solid var(--mm-navy); }
+.btn-secondary:hover { background: var(--mm-light-beige-bright); text-decoration: none; }
+.btn-apply { background: var(--mm-navy); color: white !important; }
+.btn-apply:hover { background: var(--mm-deep-navy); text-decoration: none; }
+.btn-ghost {
+  background: var(--mm-light-beige-bright);
+  color: var(--mm-navy) !important;
+  border: 1.5px solid var(--mm-pale-gray);
+}
+.btn-ghost:hover {
+  background: var(--mm-light-beige);
+  border-color: var(--mm-pale-navy);
+  text-decoration: none;
+}
+
+/* ============ Stats Bar ============ */
+.stats-bar {
+  background: white;
+  border-bottom: 1px solid var(--mm-pale-gray);
+  padding: 32px 24px;
+}
+.stats-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+}
+.stat-value {
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--mm-navy);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.stat-unit {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--mm-gray);
+  margin-left: 2px;
+}
+.stat-label {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mm-light-gray);
+}
+@media (max-width: 720px) {
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============ Section ============ */
+section { padding: 100px 32px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 60px; }
+.section-tag {
+  color: var(--mm-turquoise);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.section-title {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  line-height: 1.3;
+}
+.section-sub {
+  color: var(--mm-gray);
+  font-size: 16px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ============ 判定ヘルパー（新規） ============ */
+.diagnose-card {
+  background: var(--mm-light-beige-bright);
+  border: 1px solid var(--mm-pale-gray);
+  border-radius: 16px;
+  padding: 36px;
+  margin-bottom: 40px;
+}
+.diagnose-card h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.diagnose-card .help-icon {
+  background: var(--mm-turquoise);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+.diagnose-sub { color: var(--mm-gray); margin-bottom: 24px; font-size: 14px; }
+.diagnose-q { margin-bottom: 22px; }
+.diagnose-q-label {
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--mm-navy);
+}
+.diagnose-q-label .qnum {
+  display: inline-block;
+  background: var(--mm-navy);
+  color: white;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-right: 8px;
+}
+.diagnose-opts { display: flex; flex-direction: column; gap: 8px; }
+.diagnose-opt {
+  background: white;
+  border: 1.5px solid var(--mm-pale-gray);
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.15s;
+}
+.diagnose-opt:hover { border-color: var(--mm-turquoise); background: #f9fcfd; }
+.diagnose-opt.selected { border-color: var(--mm-turquoise); background: #eaf3f8; color: var(--mm-navy); font-weight: 600; }
+
+/* ============ Tabs ============ */
+.org-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; }
+.org-tab {
+  background: white;
+  border: 1.5px solid var(--mm-pale-gray);
+  border-radius: 10px;
+  padding: 18px 24px;
+  cursor: pointer;
+  text-align: center;
+  min-width: 220px;
+  transition: all 0.2s;
+}
+.org-tab:hover { border-color: var(--mm-turquoise); }
+.org-tab.active { border-color: var(--mm-navy); background: var(--mm-navy); color: white; }
+.org-tab.active .org-tab-desc { color: rgba(255,255,255,0.8); }
+.org-tab-title { font-weight: 700; font-size: 17px; margin-bottom: 4px; }
+.org-tab-desc { font-size: 12px; color: var(--mm-gray); }
+
+.org-content { display: none; }
+.org-content.active { display: block; }
+
+.org-block {
+  background: var(--mm-light-beige-bright);
+  border-radius: 16px;
+  padding: 48px;
+  margin-bottom: 32px;
+}
+.org-block h3 {
+  font-size: 26px;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+.org-block p { color: var(--mm-navy-deep); margin-bottom: 20px; font-size: 15px; }
+.org-block ul { list-style: none; padding: 0; }
+.org-block li {
+  padding: 10px 0 10px 28px;
+  position: relative;
+  color: var(--mm-navy-deep);
+  font-size: 14.5px;
+}
+.org-block li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  color: var(--mm-turquoise);
+  font-weight: 700;
+}
+
+/* ============ Before/After（新規） ============ */
+.ba-narrative {
+  background: linear-gradient(90deg, var(--mm-turquoise), var(--mm-navy));
+  color: white;
+  padding: 18px 24px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.ba-narrative .ba-label {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  opacity: 0.8;
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 400;
+}
+.ba-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  margin-bottom: 24px;
+}
+.ba-table thead th {
+  background: var(--mm-navy);
+  color: white;
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.ba-table thead th:first-child { width: 22%; }
+.ba-table thead th:nth-child(2) { width: 39%; background: var(--mm-gray); }
+.ba-table thead th:nth-child(3) { width: 39%; background: var(--mm-turquoise); }
+.ba-table tbody td {
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--mm-light-beige);
+  font-size: 14px;
+  vertical-align: top;
+}
+.ba-table tbody tr:last-child td { border-bottom: none; }
+.ba-table .axis {
+  font-weight: 600;
+  color: var(--mm-navy);
+  background: var(--mm-light-beige-bright);
+}
+.ba-table .before { color: var(--mm-gray); }
+.ba-table .after { color: var(--mm-navy); }
+.ba-table .after strong { color: var(--mm-turquoise); }
+.ba-conclusion {
+  font-size: 14px;
+  color: var(--mm-navy);
+  padding: 14px 18px;
+  background: var(--mm-light-beige-bright);
+  border-left: 3px solid var(--mm-turquoise);
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+/* ============ Value 4 Layers ============ */
+.layers { background: var(--mm-light-beige-bright); }
+.layer-row { display: flex; gap: 40px; align-items: center; margin-bottom: 60px; }
+.layer-row:last-child { margin-bottom: 0; }
+.layer-row:nth-child(odd) { flex-direction: row-reverse; }
+.layer-text { flex: 1; }
+.layer-mock { flex: 1; }
+.layer-number {
+  display: inline-block;
+  background: var(--mm-navy);
+  color: white;
+  padding: 4px 14px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+}
+.layer-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.layer-desc { color: var(--mm-navy-deep); font-size: 15px; }
+.layer-mock-box {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 16px rgba(0,65,96,0.08);
+  border: 1px solid var(--mm-light-beige);
+}
+.mock-label {
+  font-size: 11px;
+  color: var(--mm-gray);
+  letter-spacing: 0.08em;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+.mock-content {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--mm-navy);
+}
+
+/* ============ Channel Compare ============ */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.compare-table th, .compare-table td {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 14px;
+  border-bottom: 1px solid var(--mm-light-beige);
+}
+.compare-table thead th {
+  background: var(--mm-light-beige);
+  color: var(--mm-navy);
+  font-weight: 700;
+}
+.compare-table tbody tr:last-child td {
+  background: var(--mm-light-beige-bright);
+  border-bottom: none;
+  font-weight: 600;
+}
+.compare-table tbody tr:last-child td:first-child { color: var(--mm-turquoise); font-weight: 700; }
+
+/* ============ Quote Form Section（新規） ============ */
+.quote-section { background: var(--mm-navy); color: white; padding: 100px 32px; }
+.quote-section .section-title { color: white; }
+.quote-section .section-sub { color: rgba(255,255,255,0.78); }
+.quote-section .section-tag { color: var(--mm-pale-navy); }
+
+.quote-card {
+  background: white;
+  color: var(--mm-navy);
+  border-radius: 20px;
+  padding: 48px;
+  margin: 0 auto;
+  max-width: 880px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+.promise-section { margin-bottom: 36px; }
+.promise-heading {
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--mm-navy);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--mm-light-beige);
+  letter-spacing: 0.01em;
+}
+.quote-promise {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.promise-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--mm-navy);
+}
+.promise-check {
+  color: var(--mm-turquoise);
+  font-weight: 700;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.flow-strip {
+  display: flex;
+  background: var(--mm-light-beige-bright);
+  border-radius: 12px;
+  padding: 20px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 36px;
+  justify-content: space-between;
+}
+.flow-step {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  color: var(--mm-navy);
+}
+.flow-step-num {
+  background: var(--mm-navy);
+  color: white;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.flow-arrow { color: var(--mm-light-gray); font-size: 18px; }
+
+.progress-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.progress-step {
+  flex: 1;
+  text-align: center;
+  font-size: 11px;
+  color: var(--mm-gray);
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--mm-pale-gray);
+  font-weight: 600;
+}
+.progress-step.active {
+  color: var(--mm-turquoise);
+  border-bottom-color: var(--mm-turquoise);
+}
+.progress-step.done {
+  color: var(--mm-navy);
+  border-bottom-color: var(--mm-navy);
+}
+
+.form-step-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.form-step-num {
+  background: var(--mm-navy);
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+.form-step-sub {
+  color: var(--mm-gray);
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+.form-step-sub .required-note {
+  color: var(--mm-turquoise);
+  font-weight: 600;
+}
+
+.form-row { margin-bottom: 18px; }
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--mm-navy);
+}
+.form-required {
+  color: white;
+  background: var(--mm-red);
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  margin-left: 6px;
+  font-weight: 600;
+}
+.form-optional {
+  color: var(--mm-gray);
+  font-size: 11px;
+  margin-left: 6px;
+  font-weight: 400;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--mm-pale-gray);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--mm-navy);
+  background: white;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus { outline: 2px solid var(--mm-turquoise); border-color: var(--mm-turquoise); }
+.form-textarea { resize: vertical; min-height: 80px; }
+.form-help { color: var(--mm-gray); font-size: 12px; margin-top: 4px; }
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--mm-light-beige);
+}
+.check-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 0;
+}
+.check-item {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--mm-navy);
+  cursor: pointer;
+  padding: 4px 0;
+}
+.check-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--mm-turquoise);
+  cursor: pointer;
+}
+.send-info-box {
+  background: var(--mm-light-beige-bright);
+  border-left: 3px solid var(--mm-turquoise);
+  padding: 18px 20px;
+  border-radius: 4px;
+  margin-bottom: 22px;
+  font-size: 13px;
+  color: var(--mm-navy);
+}
+.send-info-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+.send-info-box ul {
+  padding-left: 18px;
+  margin: 0;
+}
+.send-info-box li {
+  margin-bottom: 4px;
+}
+
+/* 課金モデルに応じた動的フィールド（初期状態は非表示） */
+.revenue-input { display: none; }
+.revenue-input.active { display: block; }
+
+/* ============ Validation states ============ */
+.invalid-input, .invalid-select, .invalid-textarea {
+  border-color: var(--mm-red) !important;
+  background: #fef5f5;
+}
+.invalid-group {
+  border-left: 3px solid var(--mm-red);
+  padding: 6px 10px;
+  background: #fef5f5;
+  border-radius: 4px;
+}
+.validation-banner {
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  background: var(--mm-red);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  z-index: 200;
+  display: none;
+  max-width: 320px;
+}
+.validation-banner.show { display: block; animation: slideIn 0.3s ease-out; }
+@keyframes slideIn {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ============ Layer 4 Special (動いていることが、すべて見える) ============ */
+.layer-row.layer-4-special {
+  flex-direction: column !important;
+  gap: 32px;
+  margin-top: 40px;
+  padding-top: 60px;
+  border-top: 2px dashed var(--mm-pale-gray);
+}
+.layer-row.layer-4-special .layer-text {
+  flex: none;
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.layer-4-desc {
+  line-height: 2.0;
+  font-size: 16px;
+}
+.layer-4-emphasis {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--mm-navy);
+  font-size: 17px;
+}
+.layer-4-mocks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+}
+@media (max-width: 720px) {
+  .layer-4-mocks { grid-template-columns: 1fr; }
+}
+
+.mock-card-rich {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,65,96,0.08);
+  border: 1px solid var(--mm-light-beige);
+  overflow: hidden;
+  position: relative;
+}
+.mock-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--mm-gray);
+  color: white;
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  z-index: 2;
+}
+/* Email Mock */
+.email-titlebar {
+  background: var(--mm-deep-navy);
+  color: white;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.email-titlebar-icon { font-size: 15px; }
+.email-header {
+  background: var(--mm-light-beige);
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--mm-pale-gray);
+}
+.email-from { font-size: 11px; color: var(--mm-gray); margin-bottom: 4px; }
+.email-subject { font-weight: 700; font-size: 14px; color: var(--mm-navy); line-height: 1.4; }
+.email-body { padding: 18px; font-size: 13px; }
+.email-intro { color: var(--mm-gray); margin-bottom: 12px; font-size: 12px; }
+.email-table { width: 100%; border-collapse: collapse; }
+.email-table td { padding: 8px 0; border-bottom: 1px dashed var(--mm-light-beige); font-size: 13px; }
+.email-table td:last-child { text-align: right; font-weight: 700; color: var(--mm-turquoise); }
+.email-table tr:last-child td { border-bottom: none; }
+.email-footer { font-size: 11px; color: var(--mm-gray); margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--mm-light-beige); }
+/* Dashboard Mock */
+.dash-header {
+  background: var(--mm-navy);
+  color: white;
+  padding: 12px 18px;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dash-period { font-size: 11px; opacity: 0.7; font-weight: 400; }
+.dash-body { padding: 18px; }
+.dash-budget {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.dash-stat { text-align: center; }
+.dash-stat .label { font-size: 10px; color: var(--mm-gray); margin-bottom: 4px; letter-spacing: 0.05em; }
+.dash-stat .value { font-weight: 700; font-size: 17px; color: var(--mm-navy); }
+.dash-progress-bar {
+  background: var(--mm-light-beige);
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.dash-progress-fill {
+  background: var(--mm-turquoise);
+  height: 100%;
+  width: 37%;
+}
+.dash-progress-label {
+  font-size: 11px;
+  color: var(--mm-gray);
+  text-align: right;
+  margin-bottom: 14px;
+}
+.dash-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--mm-light-beige);
+}
+.dash-stat-mini { text-align: center; }
+.dash-stat-mini .label { font-size: 10px; color: var(--mm-gray); margin-bottom: 2px; }
+.dash-stat-mini .value { font-weight: 700; color: var(--mm-navy); font-size: 13px; }
+/* ミニチャート */
+.dash-chart {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mm-light-beige);
+}
+.dash-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.dash-chart-title { font-size: 11px; color: var(--mm-gray); font-weight: 600; }
+.dash-chart-legend { font-size: 11px; color: var(--mm-turquoise); font-weight: 700; }
+.dash-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 64px;
+}
+.dash-bar {
+  flex: 1;
+  background: var(--mm-pale-navy);
+  border-radius: 3px 3px 0 0;
+  min-height: 4px;
+  transition: background 0.2s;
+}
+.dash-bar-today { background: var(--mm-turquoise); }
+.dash-chart-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 10px;
+  color: var(--mm-light-gray);
+}
+.form-save-note {
+  font-size: 12px;
+  color: var(--mm-gray);
+  text-align: center;
+  margin-top: 16px;
+}
+
+/* ============ Steps Preview ============ */
+.steps-overview {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+  font-size: 12px;
+}
+.step-mini {
+  background: rgba(255,255,255,0.08);
+  padding: 14px;
+  border-radius: 8px;
+  text-align: center;
+  color: white;
+}
+.step-mini-num { font-weight: 700; font-size: 18px; color: var(--mm-pale-navy); }
+.step-mini-name { margin: 4px 0; font-weight: 600; }
+.step-mini-count { color: rgba(255,255,255,0.6); font-size: 11px; }
+
+/* ============ FAQ ============ */
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-item {
+  border-bottom: 1px solid var(--mm-light-beige);
+  padding: 24px 0;
+}
+.faq-q {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--mm-navy);
+  display: flex;
+  align-items: start;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.faq-q::before {
+  content: "Q";
+  color: white;
+  background: var(--mm-turquoise);
+  padding: 2px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.faq-a {
+  color: var(--mm-navy-deep);
+  font-size: 14px;
+  padding-left: 42px;
+}
+
+/* ============ Final CTA ============ */
+.final-cta { background: var(--mm-navy); color: white; text-align: center; padding: 100px 32px; }
+.final-cta h2 { font-size: 40px; margin-bottom: 18px; letter-spacing: -0.02em; }
+.final-cta p { color: rgba(255,255,255,0.8); margin-bottom: 36px; font-size: 16px; }
+
+/* ============ Footer ============ */
+footer {
+  background: var(--mm-navy);
+  color: rgba(255,255,255,0.6);
+  padding: 28px 32px;
+  text-align: center;
+  font-size: 13px;
+}
+.footer-links { margin-bottom: 14px; }
+.footer-links a {
+  color: rgba(255,255,255,0.85);
+  margin: 0 4px;
+}
+.footer-links a:hover { color: white; }
+.footer-sep { color: rgba(255,255,255,0.3); margin: 0 4px; }
+.footer-certs-note {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  margin: 0 auto 10px;
+  max-width: 640px;
+  line-height: 1.7;
+  text-align: center;
+}
+.footer-certs {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  opacity: 0.9;
+}
+.footer-certs img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: white;
+  border-radius: 4px;
+  padding: 4px;
+}
+.footer-copyright { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+/* ============ Responsive ============ */
+@media (max-width: 720px) {
+  .nav-menu { display: none; }
+  .hero h1 { font-size: 36px; }
+  .hero-sub { font-size: 18px; }
+  .section-title { font-size: 28px; }
+  .layer-row, .layer-row:nth-child(even) { flex-direction: column; }
+  .ba-table thead th:nth-child(2), .ba-table thead th:nth-child(3) { width: auto; }
+  .quote-promise { grid-template-columns: 1fr; }
+  .steps-overview { grid-template-columns: repeat(2, 1fr); }
+  .flow-strip { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); }
+  .quote-card { padding: 28px; }
+}
+
+/* ============ Section bg accents ============ */
+.bg-beige { background: var(--mm-light-beige-bright); }
+
+/* ============ Pricing 二階建て構造 ============ */
+.pricing-structure {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+  max-width: 920px;
+  margin: 0 auto 24px;
+  flex-wrap: wrap;
+}
+.ps-layer {
+  flex: 1;
+  min-width: 280px;
+  background: white;
+  border-radius: 12px;
+  padding: 22px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  border: 1px solid var(--mm-light-beige);
+}
+.ps-layer-base { border-top: 4px solid var(--mm-navy); }
+.ps-layer-perf { border-top: 4px solid var(--mm-turquoise); }
+.ps-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--mm-navy);
+  line-height: 1;
+  flex-shrink: 0;
+}
+.ps-layer-perf .ps-num { color: var(--mm-turquoise); }
+.ps-title {
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--mm-navy);
+  margin-bottom: 6px;
+}
+.ps-desc {
+  font-size: 13px;
+  color: var(--mm-gray);
+  line-height: 1.6;
+}
+.ps-desc strong { color: var(--mm-navy); }
+.ps-plus {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--mm-pale-navy);
+}
+@media (max-width: 720px) {
+  .ps-plus { transform: rotate(90deg); padding: 4px 0; }
+}
+
+.pricing-example {
+  max-width: 920px;
+  margin: 0 auto 36px;
+  background: var(--mm-navy);
+  color: white;
+  border-radius: 12px;
+  padding: 20px 28px;
+  text-align: center;
+}
+.pricing-example-label {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--mm-pale-navy);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.pricing-example-formula {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.pricing-example-formula strong {
+  font-size: 18px;
+  color: white;
+}
+.pricing-example-note {
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 10px;
+}
+
+.pricing-plans-head {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mm-navy);
+  margin: 0 0 16px;
+}
+
+.pricing-perf-note {
+  max-width: 920px;
+  margin: 28px auto 0;
+  background: white;
+  border: 1px solid var(--mm-light-beige);
+  border-left: 4px solid var(--mm-turquoise);
+  border-radius: 12px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  color: var(--mm-navy);
+  line-height: 1.7;
+}
+.pricing-perf-num {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--mm-turquoise);
+  flex-shrink: 0;
+}
+.pricing-perf-cta {
+  flex-shrink: 0;
+  background: var(--mm-navy);
+  color: white !important;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.pricing-perf-cta:hover { background: var(--mm-navy-deep); text-decoration: none; }
+@media (max-width: 720px) {
+  .pricing-perf-note { flex-direction: column; align-items: flex-start; }
+}
+
+/* ============ Pricing Plans ============ */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+@media (max-width: 1100px) {
+  .pricing-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+}
+.plan-card {
+  background: white;
+  border: 1px solid var(--mm-light-beige);
+  border-radius: 12px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.plan-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,65,96,0.08);
+}
+.plan-card-recommended {
+  background: var(--mm-navy);
+  color: white;
+  border: 2px solid var(--mm-turquoise);
+}
+.plan-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--mm-turquoise);
+  color: white;
+  padding: 4px 14px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.plan-name {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: inherit;
+}
+.plan-tagline {
+  font-size: 13px;
+  color: var(--mm-gray);
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+.plan-card-recommended .plan-tagline { color: rgba(255,255,255,0.75); }
+.plan-price {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.plan-price-large {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.plan-price-unit {
+  font-size: 13px;
+  color: var(--mm-gray);
+  font-weight: 500;
+  margin-left: 2px;
+}
+.plan-card-recommended .plan-price-unit { color: rgba(255,255,255,0.7); }
+.plan-meeting-price {
+  font-size: 13px;
+  color: var(--mm-turquoise);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+.plan-card-recommended .plan-meeting-price { color: var(--mm-turquoise); }
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  flex-grow: 1;
+}
+.plan-features li {
+  position: relative;
+  padding: 8px 0 8px 24px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: inherit;
+}
+.plan-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  color: var(--mm-turquoise);
+  font-weight: 700;
+  font-size: 15px;
+}
+.plan-card-recommended .plan-features li::before { color: var(--mm-turquoise); }
+.plan-cta {
+  display: block;
+  text-align: center;
+  padding: 12px 16px;
+  background: var(--mm-navy);
+  color: white !important;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background 0.15s;
+  margin-top: auto;
+}
+.plan-cta:hover {
+  background: var(--mm-navy-deep);
+  text-decoration: none;
+}
+.plan-cta-recommended {
+  background: white;
+  color: var(--mm-navy) !important;
+}
+.plan-cta-recommended:hover {
+  background: var(--mm-light-beige);
+}
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  📐 FB対応＋シミュレーター詳細化 反映版モック — 2026-05-26 / 本番URLは <a href="https://revenueops.jp" style="color:white; text-decoration:underline;">revenueops.jp</a>
+</div>
+
+<!-- バリデーションエラー通知 -->
+<div id="validation-banner" class="validation-banner"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-logo">Revenue Platform</div>
+  <div class="nav-menu">
+    <a href="#organization">あなたの組織</a>
+    <a href="#value">仕組み</a>
+    <a href="#quote">詳細見積もり</a>
+    <a href="#pricing">料金</a>
+    <a href="#faq">FAQ</a>
+    <a href="#quote" class="nav-cta">詳細見積もりを依頼</a>
+    <a href="https://revenueops.jp/projects" class="nav-cta nav-cta-apply" target="_blank" rel="noopener">申込む</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <span class="hero-badge"><span class="hero-badge-dot"></span>アウトバウンド運用プラットフォーム</span>
+  <h1>ホットリードが、<br><span class="grad">毎日届く。</span></h1>
+  <p class="hero-sub">待つリードから、創るリードへ。</p>
+  <p class="hero-supp">広告では届かない領域に、直接届ける運用プラットフォーム。<br>月予算と商談単価で管理し、動いていることが毎日見えます。</p>
+  <div class="hero-cta">
+    <a class="btn btn-secondary" href="#organization">あなたの組織での価値を見る</a>
+    <a class="btn btn-ghost" href="#value">仕組みを見る</a>
+    <a class="btn btn-primary" href="#quote">詳細見積もりを依頼する（無料）</a>
+  </div>
+  <p class="hero-note">試算 → 準備物確認 → 相談 → 申込み。稟議に必要な情報を先に揃えられます。</p>
+</header>
+
+<!-- ============ STATS BAR ============ -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-value">443<span class="stat-unit">万社</span></div>
+      <div class="stat-label">ターゲットDB</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">0<span class="stat-unit">円</span></div>
+      <div class="stat-label">初期費用</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">0<span class="stat-unit">日</span></div>
+      <div class="stat-label">契約縛り</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">日次</div>
+      <div class="stat-label">レポート</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ORGANIZATION & 判定 ============ -->
+<section id="organization">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">FOR YOUR ORGANIZATION</div>
+      <h2 class="section-title">組織構造に応じて、最適化された説明をご案内します</h2>
+      <p class="section-sub">あなたの組織に近いタイプを選択してください。</p>
+    </div>
+
+    <!-- タブ -->
+    <div class="org-tabs">
+      <div class="org-tab active" onclick="switchTab('marketing')">
+        <div class="org-tab-title">マーケティング主導型</div>
+        <div class="org-tab-desc">マーケが新規開拓もリードする組織</div>
+      </div>
+      <div class="org-tab" onclick="switchTab('sales')">
+        <div class="org-tab-title">営業主導型</div>
+        <div class="org-tab-desc">営業部内にインサイドセールスがいる組織</div>
+      </div>
+      <div class="org-tab" onclick="switchTab('cross')">
+        <div class="org-tab-title">横断責任型</div>
+        <div class="org-tab-desc">売上責任者がマーケと営業を統括する組織</div>
+      </div>
+    </div>
+
+    <!-- マーケティング主導型 -->
+    <div class="org-content active" id="content-marketing">
+      <div class="org-block">
+        <h3>広告予算の横に、新規開拓チャネルを持てる</h3>
+        <p>インサイドセールス採用・外注交渉・リスト作成・文面設計をすべて省略。1リード獲得単価で費用対効果を比較できる、Google Adsの補完チャネル。</p>
+        <ul>
+          <li>営業を介さず、マーケティング部門が独立に新規開拓チャネルを保有</li>
+          <li>検索する前の人・重点企業集中型アプローチ領域に直接リーチ</li>
+          <li>月予算と商談単価で、広告と同じ感覚で運用判断</li>
+        </ul>
+      </div>
+
+      <!-- Before/After: マーケティング主導型 -->
+      <div class="ba-narrative">
+        <span class="ba-label">この型にとっての価値</span>
+        マーケのケイパビリティ範囲が、アウトバウンドまで広がる
+      </div>
+      <table class="ba-table">
+        <thead>
+          <tr>
+            <th>視点</th>
+            <th>Before（現状）</th>
+            <th>After（導入後）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="axis">リード供給の構造</td>
+            <td class="before">インバウンドで「来てくれた人」を取る</td>
+            <td class="after">インバウンド＋アウトバウンドで<strong>「狙った人」</strong>も取れる</td>
+          </tr>
+          <tr>
+            <td class="axis">検索する前の人へのリーチ</td>
+            <td class="before">広告・SEOで届く範囲に限定</td>
+            <td class="after">検索行動が起きる前の<strong>潜在層・重点企業</strong>に直接届く</td>
+          </tr>
+          <tr>
+            <td class="axis">アウトバウンド組成のコスト</td>
+            <td class="before">インサイドセールス採用に6ヶ月〜1年、外注交渉も負荷大</td>
+            <td class="after"><strong>当日から稼働</strong>。採用・交渉・リスト・文面が不要</td>
+          </tr>
+          <tr>
+            <td class="axis">評価軸</td>
+            <td class="before">広告チャネルごとに別々のレポーティング</td>
+            <td class="after">既存の<strong>1リード獲得単価・月予算</strong>で同じように運用</td>
+          </tr>
+          <tr>
+            <td class="axis">マーケ責任者の権限範囲</td>
+            <td class="before">営業に渡す前のリード生成まで</td>
+            <td class="after">営業を介さず、<strong>自部門で新規開拓チャネルを保有・運用</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 営業主導型 -->
+    <div class="org-content" id="content-sales">
+      <div class="org-block">
+        <h3>インサイドセールスがホットリードに集中できる</h3>
+        <p>コールド層へのアプローチは外部チャネルが担当。社内のインサイドセールス人員はホットリードへの対応に集中できる、稼働量の調整可能な新規開拓チャネル。</p>
+        <ul>
+          <li>月予算を増減してアポイント供給量を柔軟に調整</li>
+          <li>採用前の「需要検証」として低リスクで実験できる</li>
+          <li>チャネル全体の予算消費・商談単価・月末予測まで可視化</li>
+        </ul>
+      </div>
+
+      <!-- Before/After: 営業主導型 -->
+      <div class="ba-narrative">
+        <span class="ba-label">この型にとっての価値</span>
+        インサイドセールスがホットリードに集中できる組織になる
+      </div>
+      <table class="ba-table">
+        <thead>
+          <tr>
+            <th>視点</th>
+            <th>Before（現状）</th>
+            <th>After（導入後）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="axis">インサイドセールスの仕事配分</td>
+            <td class="before">リスト精査・架電・ナーチャリング・商談化、全部担当</td>
+            <td class="after">コールド層は外部チャネル。<strong>社内はホットリードに集中</strong></td>
+          </tr>
+          <tr>
+            <td class="axis">稼働量の調整</td>
+            <td class="before">人員固定で月のアポイント数は一定。繁忙期に増やせない</td>
+            <td class="after"><strong>月予算を増減して</strong>アポイント供給量を柔軟に変えられる</td>
+          </tr>
+          <tr>
+            <td class="axis">採用判断のリスク</td>
+            <td class="before">採用→立ち上がり3〜6ヶ月の固定費を先に飲む</td>
+            <td class="after"><strong>需要を検証してから採用判断</strong>。低リスクで実験できる</td>
+          </tr>
+          <tr>
+            <td class="axis">マネジメントの可視性</td>
+            <td class="before">個人別の架電数・アポイント数が中心</td>
+            <td class="after"><strong>チャネル全体の予算消費・商談単価・月末予測</strong>まで見える</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 横断責任型 -->
+    <div class="org-content" id="content-cross">
+      <div class="org-block">
+        <h3>すべてのチャネルを、同じ物差しで動かせる</h3>
+        <p>広告・インサイドセールス・外注など、それぞれ別々のKPIで管理されているチャネルを、商談単価・月予算という共通指標で並列比較・運用できる仕組み。</p>
+        <ul>
+          <li>新市場・新製品の需要検証を月予算単位で即実施</li>
+          <li>競合利用企業への重点企業集中型アプローチを直接実行</li>
+          <li>統一フォーマットの日次レポートで経営会議資料が即作成可能</li>
+        </ul>
+      </div>
+
+      <!-- Before/After: 横断責任型 -->
+      <div class="ba-narrative">
+        <span class="ba-label">この型にとっての価値</span>
+        すべてのチャネルを、同じ物差しで動かせるようになる
+      </div>
+      <table class="ba-table">
+        <thead>
+          <tr>
+            <th>視点</th>
+            <th>Before（現状）</th>
+            <th>After（導入後）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="axis">チャネルの物差し</td>
+            <td class="before">広告は1リード獲得単価、インサイドセールスは架電数、外注は受注数…バラバラ</td>
+            <td class="after"><strong>商談単価・月予算という共通指標</strong>で全チャネル並列比較</td>
+          </tr>
+          <tr>
+            <td class="axis">新市場・新製品の検証</td>
+            <td class="before">検証チャネルの立ち上げに数ヶ月、固定費先行</td>
+            <td class="after"><strong>月予算単位で「需要があるか」を即検証</strong>できる</td>
+          </tr>
+          <tr>
+            <td class="axis">競合スイッチング</td>
+            <td class="before">競合ロックインへの直接的な打ち手が乏しい</td>
+            <td class="after">競合利用企業へ<strong>重点企業集中型アプローチを直接実行</strong></td>
+          </tr>
+          <tr>
+            <td class="axis">経営会議資料</td>
+            <td class="before">チャネルごとに別々の数字を毎月集約する手間</td>
+            <td class="after"><strong>統一フォーマットの日次レポート</strong>で即作成可能</td>
+          </tr>
+          <tr>
+            <td class="axis">売上責任者の意思決定</td>
+            <td class="before">チャネル間の予算配分根拠が曖昧</td>
+            <td class="after">同じKPIで横並び比較 → <strong>予算配分の意思決定が高速化</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ VALUE 4 LAYERS ============ -->
+<section id="value" class="layers">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">VALUE PROPOSITION</div>
+      <h2 class="section-title">足せる → 届く → 回せる → 見える。</h2>
+      <p class="section-sub">運用効率（1リード獲得単価）だけでなく、事業価値の4段階で説明します。</p>
+    </div>
+
+    <div class="layer-row">
+      <div class="layer-text">
+        <span class="layer-number">STEP 1 · 能力</span>
+        <h3 class="layer-title">広告の横に、新規開拓チャネルを足せる</h3>
+        <p class="layer-desc">マーケティング部門が、営業を介さずに新規開拓チャネルを保有できる。インサイドセールス採用・外注交渉・リスト作成・文面設計はすべて省略。</p>
+      </div>
+      <div class="layer-mock"><div class="layer-mock-box">
+        <div class="mock-label">CAPABILITY</div>
+        <div class="mock-content">
+          ✓ 当日から稼働開始<br>
+          ✓ 採用・組織構築コスト不要<br>
+          ✓ マーケ責任者が独立に運用判断
+        </div>
+      </div></div>
+    </div>
+
+    <div class="layer-row">
+      <div class="layer-text">
+        <span class="layer-number">STEP 2 · チャネル</span>
+        <h3 class="layer-title">インバウンドの補完チャネル</h3>
+        <p class="layer-desc">広告で届かない「検索する前の人」「重点企業集中型アプローチ領域」へ直接届く。インバウンドとは代替ではなく補完の関係。</p>
+      </div>
+      <div class="layer-mock"><div class="layer-mock-box">
+        <div class="mock-label">CHANNEL POSITIONING</div>
+        <div class="mock-content">
+          Google Ads：検索した人を取る<br>
+          <strong style="color: var(--mm-turquoise);">Revenue Platform：検索する前の人を取る</strong>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="layer-row">
+      <div class="layer-text">
+        <span class="layer-number">STEP 3 · 運用</span>
+        <h3 class="layer-title">パフォーマンス課金で運用</h3>
+        <p class="layer-desc">月予算と商談単価で管理。条件に合う商談がなければ追加費用はかからない、広告運用と同じ感覚の意思決定。</p>
+      </div>
+      <div class="layer-mock"><div class="layer-mock-box">
+        <div class="mock-label">PERFORMANCE BILLING</div>
+        <div class="mock-content">
+          月予算：¥300,000<br>
+          商談単価：¥20,000〜<br>
+          月予測：14件 / ¥284,000
+        </div>
+      </div></div>
+    </div>
+
+    <div class="layer-row layer-4-special">
+      <div class="layer-text">
+        <span class="layer-number">STEP 4 · 可視化</span>
+        <h3 class="layer-title">動いていることが、すべて見える</h3>
+        <p class="layer-desc layer-4-desc">
+          毎朝の日次レポートメールと、リアルタイムのダッシュボード。<br>
+          本日の活動・開封・商談化、月予算の消費ペースまで、すべてが透明。<br>
+          <span class="layer-4-emphasis">「本当に動いているのか、わからない」という不安が、構造的にゼロになります。</span>
+        </p>
+      </div>
+      <div class="layer-4-mocks">
+
+        <!-- Daily Report Email Mock -->
+        <div class="mock-card-rich">
+          <div class="mock-badge">イメージ</div>
+          <div class="email-titlebar">
+            <span class="email-titlebar-icon">✉️</span>
+            <span>毎朝届く日次レポートメール</span>
+          </div>
+          <div class="email-header">
+            <div class="email-from">From: Revenue Platform &lt;daily@revenueops.jp&gt;</div>
+            <div class="email-subject">📊 5/26（火）日次レポート — アプローチ 7社、商談候補 1件</div>
+          </div>
+          <div class="email-body">
+            <p class="email-intro">本日の活動サマリーをお届けします。</p>
+            <table class="email-table">
+              <tr><td>アプローチ数</td><td>7社</td></tr>
+              <tr><td>メール送信</td><td>7通</td></tr>
+              <tr><td>開封数</td><td>3</td></tr>
+              <tr><td>開封率</td><td>42%</td></tr>
+              <tr><td>興味あり返信</td><td>2件</td></tr>
+              <tr><td>商談候補</td><td>1件</td></tr>
+              <tr><td>総エンゲージ数（累計）</td><td>38</td></tr>
+            </table>
+            <div class="email-footer">→ 詳細はダッシュボードで確認できます</div>
+          </div>
+        </div>
+
+        <!-- Dashboard Mock -->
+        <div class="mock-card-rich">
+          <div class="mock-badge">イメージ</div>
+          <div class="dash-header">
+            <span>予算ダッシュボード</span>
+            <span class="dash-period">2026年5月</span>
+          </div>
+          <div class="dash-body">
+            <div class="dash-budget">
+              <div class="dash-stat">
+                <div class="label">月予算</div>
+                <div class="value">¥300,000</div>
+              </div>
+              <div class="dash-stat">
+                <div class="label">消費</div>
+                <div class="value">¥110,000</div>
+              </div>
+              <div class="dash-stat">
+                <div class="label">残</div>
+                <div class="value">¥190,000</div>
+              </div>
+            </div>
+            <div class="dash-progress-bar"><div class="dash-progress-fill"></div></div>
+            <div class="dash-progress-label">37% / ¥300,000（残営業日 10日）</div>
+            <div class="dash-stats-row">
+              <div class="dash-stat-mini">
+                <div class="label">月末予測</div>
+                <div class="value">¥200,000</div>
+              </div>
+              <div class="dash-stat-mini">
+                <div class="label">商談予測</div>
+                <div class="value">5件</div>
+              </div>
+              <div class="dash-stat-mini">
+                <div class="label">商談単価</div>
+                <div class="value">¥40,000</div>
+              </div>
+            </div>
+
+            <!-- 日別アプローチ数ミニチャート -->
+            <div class="dash-chart">
+              <div class="dash-chart-head">
+                <span class="dash-chart-title">日別アプローチ数（直近2週間）</span>
+                <span class="dash-chart-legend">累計 80社</span>
+              </div>
+              <div class="dash-bars">
+                <div class="dash-bar" style="height:30%"></div>
+                <div class="dash-bar" style="height:45%"></div>
+                <div class="dash-bar" style="height:38%"></div>
+                <div class="dash-bar" style="height:60%"></div>
+                <div class="dash-bar" style="height:52%"></div>
+                <div class="dash-bar" style="height:70%"></div>
+                <div class="dash-bar" style="height:48%"></div>
+                <div class="dash-bar" style="height:65%"></div>
+                <div class="dash-bar" style="height:80%"></div>
+                <div class="dash-bar dash-bar-today" style="height:58%"></div>
+              </div>
+              <div class="dash-chart-axis">
+                <span>2週間前</span>
+                <span>本日</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHANNEL COMPARE ============ -->
+<section>
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">CHANNEL PORTFOLIO</div>
+      <h2 class="section-title">既存チャネルとの比較</h2>
+      <p class="section-sub">既存のマーケティング・営業チャネルとの違いを、<br>リーチ層・コスト構造・予算統制の観点で整理しました。</p>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>チャネル</th>
+          <th>リーチ層</th>
+          <th>コスト構造</th>
+          <th>予算統制</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Google Ads</td>
+          <td>検索意向あり</td>
+          <td>CPC / 1リード獲得単価</td>
+          <td>月予算上限あり・即時調整可</td>
+        </tr>
+        <tr>
+          <td>マーケティング自動化ツール（HubSpot等）</td>
+          <td>既知リード</td>
+          <td>ライセンス</td>
+          <td>ライセンス費で固定（追加発生なし）</td>
+        </tr>
+        <tr>
+          <td>新規アポ獲得の業務委託</td>
+          <td>指定リスト</td>
+          <td>固定＋成果</td>
+          <td>上限設定困難・実績不透明</td>
+        </tr>
+        <tr>
+          <td>Revenue Platform</td>
+          <td>検索する前の人・重点企業集中型</td>
+          <td>パフォーマンス課金</td>
+          <td>月予算上限・即時調整可＋日次消費可視化</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ QUOTE FORM ============ -->
+<section id="quote" class="quote-section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">DETAILED QUOTE</div>
+      <h2 class="section-title">あなたの組織に合わせた、詳細見積もりをお届けします。</h2>
+      <p class="section-sub">業種・ターゲット・予算規模・運用条件をもとに、<br>月間商談数の予測、商談単価、推奨プランをまとめたPDFを24時間以内に送付。<br>入力内容はそのまま正式申込の条件となるため、<br>見積もり納得後はカード情報を登録するだけで稼働開始できます。</p>
+    </div>
+
+    <div class="quote-card">
+
+      <!-- 詳細見積もりでお届けする内容 -->
+      <div class="promise-section">
+        <h3 class="promise-heading">詳細見積りにてお届けする内容</h3>
+        <div class="quote-promise">
+          <div class="promise-item"><span class="promise-check">✓</span><span>月間獲得商談数の予測（業界・条件別）</span></div>
+          <div class="promise-item"><span class="promise-check">✓</span><span>商談単価の想定レンジ</span></div>
+          <div class="promise-item"><span class="promise-check">✓</span><span>月予算の消費ペース予測</span></div>
+          <div class="promise-item"><span class="promise-check">✓</span><span>推奨プランとその根拠</span></div>
+          <div class="promise-item"><span class="promise-check">✓</span><span>想定の立ち上げスケジュール</span></div>
+          <div class="promise-item"><span class="promise-check">✓</span><span>入力いただいた申込条件の全項目（契約条件として確定可）</span></div>
+        </div>
+      </div>
+
+      <!-- プログレスバー（クリックで移動可） -->
+      <div class="progress-bar">
+        <div class="progress-step active" onclick="showStep(1)" style="cursor:pointer;">STEP 1<br>会社・担当者</div>
+        <div class="progress-step" onclick="showStep(2)" style="cursor:pointer;">STEP 2<br>商談条件</div>
+        <div class="progress-step" onclick="showStep(3)" style="cursor:pointer;">STEP 3<br>予算・稼働</div>
+        <div class="progress-step" onclick="showStep(4)" style="cursor:pointer;">STEP 4<br>リスト・商材</div>
+        <div class="progress-step" onclick="showStep(5)" style="cursor:pointer;">STEP 5<br>運用準備</div>
+        <div class="progress-step" onclick="showStep(6)" style="cursor:pointer;">STEP 6<br>送信</div>
+      </div>
+
+      <!-- ============ STEP 1 ============ -->
+      <div id="step-1" class="form-step-panel">
+        <div class="form-step-title">
+          <span class="form-step-num">1</span>会社・担当者情報
+        </div>
+        <p class="form-step-sub">
+          ここで入力いただく内容は、<span class="required-note">正式申込時の条件入力と同等</span>です。見積もりにご納得いただいた後は、支払い情報のご登録のみで稼働開始できます。
+        </p>
+
+        <div class="form-row">
+          <label class="form-label">会社名<span class="form-required">必須</span></label>
+          <input type="text" class="form-input" required placeholder="例：株式会社マジックモーメント">
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">業種<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option>選択してください</option>
+            <option>IT / SaaS</option>
+            <option>製造業</option>
+            <option>HR・人材</option>
+            <option>金融・保険</option>
+            <option>不動産</option>
+            <option>コンサルティング</option>
+            <option>その他</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">従業員規模<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option>選択してください</option>
+            <option>1〜50名</option>
+            <option>51〜300名</option>
+            <option>301〜1,000名</option>
+            <option>1,001〜5,000名</option>
+            <option>5,001名以上</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">担当者氏名<span class="form-required">必須</span></label>
+          <input type="text" class="form-input" placeholder="例：山田 太郎">
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">部署・役職<span class="form-required">必須</span></label>
+          <input type="text" class="form-input" placeholder="例:マーケティング部 マネージャー">
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">メールアドレス<span class="form-required">必須</span></label>
+          <input type="email" class="form-input" placeholder="example@example.com">
+          <p class="form-help">PDFはこちらのアドレスへ送付します</p>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">電話番号<span class="form-required">必須</span></label>
+          <input type="tel" class="form-input" placeholder="03-0000-0000">
+          <p class="form-help">担当者からの確認連絡用</p>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">商材・サービス名<span class="form-required">必須</span></label>
+          <input type="text" class="form-input" id="product_name" placeholder="例: Sales Cloud">
+          <p class="form-help">アウトバウンドの対象となる商材・サービスの名称</p>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">商材ページURL<span class="form-label-optional">任意</span></label>
+          <input type="url" class="form-input" id="product_url" placeholder="https://example.com/your-product">
+          <p class="form-help">商材紹介ページのURL。入力いただくと、申込み時に AI が自動で詳細情報を補完します</p>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" disabled style="opacity: 0.4;">← 戻る</button>
+          <button class="btn btn-primary" onclick="tryNextStep(1, 2)">次へ進む（Step 2/6）→</button>
+        </div>
+      </div>
+
+      <!-- ============ STEP 2 ============ -->
+      <div id="step-2" class="form-step-panel" style="display:none;">
+        <div class="form-step-title">
+          <span class="form-step-num">2</span>商談条件の定義
+        </div>
+        <p class="form-step-sub">
+          <span class="required-note">正式申込で必須となる項目</span>です。ここで定義した条件が、稼働開始後のアプローチ対象になります。
+        </p>
+
+        <div class="form-row">
+          <label class="form-label">ターゲット業界<span class="form-required">必須</span></label>
+          <input type="text" class="form-input" placeholder="例：SaaS、製造業、医療">
+          <p class="form-help">複数記入可（カンマ区切り）</p>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">ターゲット企業規模<span class="form-required">必須</span></label>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox"> 1〜50名</label>
+            <label class="check-item"><input type="checkbox"> 51〜300名</label>
+            <label class="check-item"><input type="checkbox"> 301〜1,000名</label>
+            <label class="check-item"><input type="checkbox"> 1,001〜5,000名</label>
+            <label class="check-item"><input type="checkbox"> 5,001名以上</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">ターゲット役職<span class="form-required">必須</span></label>
+          <input type="text" class="form-input" placeholder="例：マーケ部長、情シス役員、売上責任者">
+          <p class="form-help">複数記入可（カンマ区切り）</p>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">どこを「成果」としますか？<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option value="">選択してください</option>
+            <option value="lead_created">リード獲得（連絡先取得の段階）</option>
+            <option value="meeting_set">商談設定（アポイント獲得）</option>
+            <option value="opportunity_created">商談機会化（商談プロセス開始）</option>
+            <option value="proposal_sent">提案書送付の段階</option>
+            <option value="contract_signed">契約締結</option>
+            <option value="revenue">売上計上</option>
+          </select>
+          <p class="form-help">どこで「成果」と認めるかを選択ください。商談単価の課金タイミングに直結します。</p>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">商談化の定義<span class="form-required">必須</span></label>
+          <textarea class="form-textarea" placeholder="例：BANTヒアリング完了、デモ実施希望、見積依頼など"></textarea>
+          <p class="form-help">自社が"商談"と認める具体的な状態をお書きください（上記の選択を補足する形で）</p>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">NG業種・NG企業<span class="form-required">必須</span></label>
+          <textarea class="form-textarea" placeholder="例：競合A社、競合B社、既取引先など。無しの場合も「なし」と明記"></textarea>
+          <p class="form-help">アプローチ禁止先（無しの場合も「なし」と明記）</p>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="showStep(1)">← 戻る</button>
+          <button class="btn btn-primary" onclick="tryNextStep(2, 3)">次へ進む（Step 3/6）→</button>
+        </div>
+      </div>
+
+      <!-- ============ STEP 3 ============ -->
+      <div id="step-3" class="form-step-panel" style="display:none;">
+        <div class="form-step-title">
+          <span class="form-step-num">3</span>予算・稼働条件
+        </div>
+        <p class="form-step-sub">
+          <span class="required-note">正式申込で必須となる項目</span>です。シミュレーション精度に直結します。
+        </p>
+
+        <div class="form-row">
+          <label class="form-label">想定月予算<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option>選択してください</option>
+            <option>¥100,000</option>
+            <option>¥300,000</option>
+            <option>¥500,000</option>
+            <option>¥1,000,000</option>
+            <option>¥1,500,000以上</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">開始希望時期<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option>選択してください</option>
+            <option>即時</option>
+            <option>1ヶ月以内</option>
+            <option>3ヶ月以内</option>
+            <option>検討中</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">新規開拓を担う組織の所属<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option>選択してください</option>
+            <option>マーケティング部門</option>
+            <option>営業部門</option>
+            <option>横断組織（売上責任者直下など）</option>
+            <option>専任部門なし</option>
+          </select>
+          <p class="form-help">前述の組織型タブと連動します</p>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">現在の主な新規開拓チャネル<span class="form-required">必須</span></label>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox"> 広告</label>
+            <label class="check-item"><input type="checkbox"> SEO</label>
+            <label class="check-item"><input type="checkbox"> 展示会</label>
+            <label class="check-item"><input type="checkbox"> テレアポ</label>
+            <label class="check-item"><input type="checkbox"> 紹介</label>
+            <label class="check-item"><input type="checkbox"> メール</label>
+            <label class="check-item"><input type="checkbox"> SNS</label>
+            <label class="check-item"><input type="checkbox"> その他</label>
+            <label class="check-item"><input type="checkbox"> まだない</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">自社のインサイドセールス組織<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option>選択してください</option>
+            <option>あり</option>
+            <option>なし</option>
+            <option>検討中</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">貴社サービスの課金モデル<span class="form-required">必須</span></label>
+          <select class="form-select" id="price-model-select" onchange="onPriceModelChange()">
+            <option value="">選択してください</option>
+            <option value="recurring">サブスクリプション / 月額課金（SaaS、保守契約 等）</option>
+            <option value="commission">手数料 / コミッション型（広告代理店、人材紹介、不動産仲介 等）</option>
+            <option value="project">プロジェクト / 案件型（SI、コンサル、制作 等）</option>
+            <option value="transaction">トランザクション / 取引従量型（決済、物流、BPO、卸売 等）</option>
+            <option value="license">ライセンス / 買い切り（パッケージソフト、特許 等）</option>
+            <option value="hybrid">ハイブリッド（初期費用＋月額）</option>
+          </select>
+          <p class="form-help">商談1件あたりの推奨単価（Bid）を算出する基礎情報になります</p>
+        </div>
+
+        <!-- 課金モデルに応じた動的フィールド（実API準拠：6種） -->
+
+        <!-- recurring: サブスクリプション / 月額課金 -->
+        <div class="form-row revenue-input" data-pricemodel="recurring">
+          <label class="form-label">平均月額単価(円)<span class="form-required">必須</span></label>
+          <input type="number" class="form-input" placeholder="例:50000">
+          <p class="form-help">1顧客あたりの平均月額単価(ARPA)をお書きください</p>
+        </div>
+
+        <!-- commission: 手数料 / コミッション型 -->
+        <div class="form-row revenue-input" data-pricemodel="commission">
+          <label class="form-label">平均取引額(円)<span class="form-required">必須</span></label>
+          <input type="number" class="form-input" placeholder="例:1000000">
+          <p class="form-help">1取引あたりの平均取引額をお書きください</p>
+        </div>
+        <div class="form-row revenue-input" data-pricemodel="commission">
+          <label class="form-label">手数料率(%)<span class="form-required">必須</span></label>
+          <input type="number" class="form-input" placeholder="例:5" min="0" max="100" step="0.1">
+          <p class="form-help">取引額に対する手数料率を0〜100%でお書きください</p>
+        </div>
+
+        <!-- project: プロジェクト / 案件型 -->
+        <div class="form-row revenue-input" data-pricemodel="project">
+          <label class="form-label">平均案件単価(円)<span class="form-required">必須</span></label>
+          <input type="number" class="form-input" placeholder="例:3000000">
+          <p class="form-help">1案件あたりの平均受注額をお書きください</p>
+        </div>
+
+        <!-- transaction: トランザクション / 取引従量型 -->
+        <div class="form-row revenue-input" data-pricemodel="transaction">
+          <label class="form-label">単位単価(円)<span class="form-required">必須</span></label>
+          <input type="number" class="form-input" placeholder="例:500">
+          <p class="form-help">1取引あたりの単価をお書きください</p>
+        </div>
+        <div class="form-row revenue-input" data-pricemodel="transaction">
+          <label class="form-label">月間取引数<span class="form-required">必須</span></label>
+          <input type="number" class="form-input" placeholder="例:200">
+          <p class="form-help">1顧客あたりの平均月間取引数をお書きください</p>
+        </div>
+
+        <!-- license: ライセンス / 買い切り -->
+        <div class="form-row revenue-input" data-pricemodel="license">
+          <label class="form-label">ライセンス単価(円)<span class="form-required">必須</span></label>
+          <input type="number" class="form-input" placeholder="例:500000">
+          <p class="form-help">1社あたりの平均ライセンス売上をお書きください</p>
+        </div>
+
+        <!-- hybrid: ハイブリッド(初期費用＋月額) -->
+        <div class="form-row revenue-input" data-pricemodel="hybrid">
+          <label class="form-label">初期費用(円)<span class="form-required">必須</span></label>
+          <input type="number" class="form-input" placeholder="例:300000">
+        </div>
+        <div class="form-row revenue-input" data-pricemodel="hybrid">
+          <label class="form-label">月額(円)<span class="form-required">必須</span></label>
+          <input type="number" class="form-input" placeholder="例:50000">
+          <p class="form-help">初期費用後の月額単価をお書きください</p>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="showStep(2)">← 戻る</button>
+          <button class="btn btn-primary" onclick="tryNextStep(3, 4)">次へ進む（Step 4/6）→</button>
+        </div>
+      </div>
+
+      <!-- ============ STEP 4: リスト・商材状況（CMC精度向上のため） ============ -->
+      <div id="step-4" class="form-step-panel" style="display:none;">
+        <div class="form-step-title">
+          <span class="form-step-num">4</span>リスト・商材状況
+        </div>
+        <p class="form-step-sub">
+          <span class="required-note">シミュレーション精度に直結する項目</span>です。商材・リストの実情に近いものをお選びください。
+        </p>
+
+        <h3 style="font-size:14px; color:var(--mm-navy); margin: 16px 0 8px; padding-left: 8px; border-left: 3px solid var(--mm-turquoise);">ターゲットリストについて</h3>
+
+        <div class="form-row">
+          <label class="form-label">ターゲットリストの主な入手方法<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option value="">選択してください</option>
+            <option value="crm">既存CRM・顧客データから</option>
+            <option value="inbound">インバウンドリード（資料DL等）</option>
+            <option value="event">イベント・展示会</option>
+            <option value="purchased">弊社が提供（443万社DB等）</option>
+            <option value="manual">手動作成（公開情報から）</option>
+            <option value="none">未準備・これから（弊社で支援可）</option>
+          </select>
+          <!-- 実装メモ（顧客非表示）: Revenue Platform管理画面の listQuality.source に対応 -->
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">そのリストへの過去アプローチ経験<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option value="">選択してください</option>
+            <option value="none">完全に未アプローチ</option>
+            <option value="some">一部にアプローチ済み</option>
+            <option value="all">ほとんどアプローチ済み</option>
+          </select>
+          <!-- 実装メモ（顧客非表示）: Revenue Platform管理画面の listQuality.pastApproach に対応 -->
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">リストに含まれる情報項目<span class="form-required">必須</span></label>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox"> メールアドレス</label>
+            <label class="check-item"><input type="checkbox"> 電話番号</label>
+            <label class="check-item"><input type="checkbox"> 担当者氏名</label>
+            <label class="check-item"><input type="checkbox"> 役職</label>
+            <label class="check-item"><input type="checkbox"> 部署</label>
+            <label class="check-item"><input type="checkbox"> 企業売上</label>
+            <label class="check-item"><input type="checkbox"> 企業規模</label>
+          </div>
+          <!-- 実装メモ（顧客非表示）: Revenue Platform管理画面の listQuality.dataFields に対応（複数選択可） -->
+        </div>
+
+        <h3 style="font-size:14px; color:var(--mm-navy); margin: 20px 0 8px; padding-left: 8px; border-left: 3px solid var(--mm-turquoise);">商材・市場について</h3>
+
+        <div class="form-row">
+          <label class="form-label">貴社の商材の市場認知度<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option value="">選択してください</option>
+            <option value="high">高い（既に多くの企業が利用している分野）</option>
+            <option value="medium">中程度（一定の認知あり）</option>
+            <option value="low">低い（新しい・教育型の商材）</option>
+          </select>
+          <!-- 実装メモ（顧客非表示）: Revenue Platform管理画面の productPenetration（商材浸透度）に対応 -->
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">ターゲット市場の競合状況<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option value="">選択してください</option>
+            <option value="low">競合は少ない（独占的・ニッチ）</option>
+            <option value="medium">競合あり（一般的な競争環境）</option>
+            <option value="high">競合が激しい（多数の選択肢あり）</option>
+          </select>
+          <!-- 実装メモ（顧客非表示）: Revenue Platform管理画面の competitivePressure（競合圧力）に対応 -->
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">主な意思決定者の役職<span class="form-required">必須</span></label>
+          <select class="form-select">
+            <option value="">選択してください</option>
+            <option value="easy">中間管理職（比較的到達しやすい）</option>
+            <option value="medium">部長クラス（一般的)</option>
+            <option value="hard">役員・経営層（到達難度高い)</option>
+          </select>
+          <!-- 実装メモ（顧客非表示）: Revenue Platform管理画面の targetAccessibility（ターゲット到達難度）に対応 -->
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="showStep(3)">← 戻る</button>
+          <button class="btn btn-primary" onclick="tryNextStep(4, 5)">次へ進む（Step 5/6）→</button>
+        </div>
+      </div>
+
+      <!-- ============ STEP 5: 運用準備状況（旧Step 4） ============ -->
+      <div id="step-5" class="form-step-panel" style="display:none;">
+        <div class="form-step-title">
+          <span class="form-step-num">5</span>運用準備状況
+        </div>
+        <p class="form-step-sub">
+          稼働開始までに準備が必要な項目です。<span class="required-note">未設定・未準備の項目は弊社で支援可能</span>ですので、現状をそのままお答えください。
+        </p>
+
+        <div class="form-row">
+          <label class="form-label">送信に使う想定ドメイン<span class="form-required">必須</span></label>
+          <input type="text" class="form-input" placeholder="例：example.com">
+          <p class="form-help">実際にメール送信に使う想定のドメイン名</p>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">メール認証設定の状況<span class="form-optional">任意</span></label>
+          <select class="form-select">
+            <option>選択してください</option>
+            <option>設定済み</option>
+            <option>一部のみ設定</option>
+            <option>未設定</option>
+            <option>わからない</option>
+          </select>
+          <p class="form-help">迷惑メール扱いを防ぐ技術設定（SPF / DKIM / DMARC等）。「未設定」「わからない」でも弊社で設定支援可能</p>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">アプローチ素材の準備状況<span class="form-optional">任意</span></label>
+          <div class="check-group">
+            <label class="check-item"><input type="checkbox"> 事例資料あり</label>
+            <label class="check-item"><input type="checkbox"> サービス資料あり</label>
+            <label class="check-item"><input type="checkbox"> 競合差別化資料あり</label>
+            <label class="check-item"><input type="checkbox"> いずれもこれから（弊社で作成支援可能）</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-label">利用中のCRM／SFA／マーケティング自動化ツール<span class="form-optional">任意</span></label>
+          <input type="text" class="form-input" placeholder="例：Salesforce、HubSpot、Marketo、なし">
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="showStep(4)">← 戻る</button>
+          <button class="btn btn-primary" onclick="tryNextStep(5, 6)">次へ進む（Step 6/6）→</button>
+        </div>
+      </div>
+
+      <!-- ============ STEP 6: 補足・送信（旧Step 5） ============ -->
+      <div id="step-6" class="form-step-panel" style="display:none;">
+        <div class="form-step-title">
+          <span class="form-step-num">6</span>補足・送信
+        </div>
+        <p class="form-step-sub">
+          最後にご記入の内容を確認のうえ、送信ボタンを押してください。営業日24時間以内にPDFをお届けします。
+        </p>
+
+        <div class="form-row">
+          <label class="form-label">導入目的・補足コメント<span class="form-optional">任意</span></label>
+          <textarea class="form-textarea" placeholder="例：インバウンド天井突破、新市場検証、競合スイッチング、重点企業集中型アプローチ実行など"></textarea>
+        </div>
+
+        <div class="send-info-box">
+          <div class="send-info-title">送信後の流れ</div>
+          <ul>
+            <li>自動受信メールがすぐ届きます</li>
+            <li>営業日24時間以内に、貴社条件に合わせた詳細見積もりPDFをメールでお送りします</li>
+            <li>PDFには「この条件で申込む」ボタンがあり、カード情報の登録のみで稼働開始できます</li>
+          </ul>
+        </div>
+
+        <div class="form-row">
+          <label class="check-item" style="font-size:14px; align-items:flex-start;">
+            <input type="checkbox" style="margin-top:3px;">
+            <span><a href="https://revenueops.jp/terms" target="_blank" rel="noopener" style="color:var(--mm-turquoise); text-decoration:underline;">利用規約</a>および<a href="https://magicmoment.jp/company/privacy-policy" target="_blank" rel="noopener" style="color:var(--mm-turquoise); text-decoration:underline;">プライバシーポリシー</a>に同意します<span class="form-required">必須</span></span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-secondary" onclick="showStep(5)">← 戻る</button>
+          <button class="btn btn-primary" id="submit-btn" style="background:var(--mm-turquoise);" onclick="trySubmit()">詳細見積もりを送信する</button>
+        </div>
+      </div>
+
+      <p class="form-save-note">📌 メールアドレスを入力すると、途中で中断しても後日続きから再開できます</p>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="bg-beige">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">PRICING</div>
+      <h2 class="section-title">料金は、二階建て。</h2>
+      <p class="section-sub">①プラットフォーム基本料金（月額固定）＋②パフォーマンス課金（商談が成立した分だけ）。<br>パフォーマンス課金の単価（商談単価）は、貴社の条件をもとに詳細見積もりで算出します。</p>
+    </div>
+
+    <!-- 二階建て構造の図解 -->
+    <div class="pricing-structure">
+      <div class="ps-layer ps-layer-base">
+        <div class="ps-num">①</div>
+        <div class="ps-body">
+          <div class="ps-title">基本料金（プラットフォーム利用料）</div>
+          <div class="ps-desc">月額固定。施策数・優先リソース・サポート範囲が決まります。<br>下記4プランから選択。</div>
+        </div>
+      </div>
+      <div class="ps-plus">＋</div>
+      <div class="ps-layer ps-layer-perf">
+        <div class="ps-num">②</div>
+        <div class="ps-body">
+          <div class="ps-title">パフォーマンス課金（商談単価）</div>
+          <div class="ps-desc"><strong>商談が成立した分だけ</strong>。商談単価 × 獲得商談数。<br>商談単価は<strong>貴社条件をもとに詳細見積もりで算出</strong>します。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 計算例 -->
+    <div class="pricing-example">
+      <span class="pricing-example-label">月額総額のイメージ</span>
+      <div class="pricing-example-formula">
+        基本料金（Pro ¥150,000）　＋　パフォーマンス課金（商談単価 ¥20,000 × 月5件 ＝ ¥100,000）　＝　<strong>月額 ¥250,000</strong>
+      </div>
+      <p class="pricing-example-note">※ 商談が成立しなければパフォーマンス課金は発生しません。商談単価・獲得見込み数は詳細見積もりでお届けします。</p>
+    </div>
+
+    <h3 class="pricing-plans-head">① 基本料金プラン</h3>
+    <div class="pricing-grid">
+      <!-- Free -->
+      <div class="plan-card">
+        <h4 class="plan-name">Free</h4>
+        <p class="plan-tagline">まずはお試しの方に</p>
+        <p class="plan-price">¥0<span class="plan-price-unit">/月</span></p>
+        <ul class="plan-features">
+          <li>営業施策を1つまで運用可能</li>
+          <li>基本料金なし・パフォーマンス課金のみ</li>
+        </ul>
+        <a class="plan-cta" href="https://revenueops.jp/projects" target="_blank" rel="noopener">無料で始める</a>
+      </div>
+
+      <!-- Standard -->
+      <div class="plan-card">
+        <h4 class="plan-name">Standard</h4>
+        <p class="plan-tagline">本格運用を始める方に</p>
+        <p class="plan-price">¥19,800<span class="plan-price-unit">/月</span></p>
+        <ul class="plan-features">
+          <li>営業施策を2つまで運用可能</li>
+          <li>一定量の営業活動を保証</li>
+          <li>専任CS付帯</li>
+        </ul>
+        <a class="plan-cta" href="https://revenueops.jp/projects" target="_blank" rel="noopener">Standardを始める</a>
+      </div>
+
+      <!-- Pro（おすすめ）-->
+      <div class="plan-card plan-card-recommended">
+        <div class="plan-badge">おすすめ</div>
+        <h4 class="plan-name">Pro</h4>
+        <p class="plan-tagline">成果を最大化したい方に</p>
+        <p class="plan-price">¥150,000<span class="plan-price-unit">/月</span></p>
+        <ul class="plan-features">
+          <li>営業施策の数に制限なし</li>
+          <li>優先的にリソースを割り当て</li>
+          <li>一定量の営業活動を保証</li>
+        </ul>
+        <a class="plan-cta plan-cta-recommended" href="https://revenueops.jp/projects" target="_blank" rel="noopener">Proを始める</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="plan-card">
+        <h4 class="plan-name">Enterprise</h4>
+        <p class="plan-tagline">全面的にお任せしたい方に</p>
+        <p class="plan-price-large">¥1,800,000<span class="plan-price-unit">/6ヶ月</span></p>
+        <ul class="plan-features">
+          <li>営業施策の数に制限なし</li>
+          <li>最優先でリソースを割り当て</li>
+          <li>専任の担当者がサポート</li>
+        </ul>
+        <a class="plan-cta" href="https://revenueops.jp/projects" target="_blank" rel="noopener">Enterpriseを始める</a>
+      </div>
+    </div>
+
+    <!-- パフォーマンス課金の案内 -->
+    <div class="pricing-perf-note">
+      <div class="pricing-perf-num">②</div>
+      <div>
+        <strong>パフォーマンス課金（商談単価）は、詳細見積もりで算出します。</strong><br>
+        貴社の業種・ターゲット・商材・リスト品質などをもとに、商談1件あたりの単価と月間の獲得見込み数をシミュレーションしてPDFでお届けします。
+      </div>
+      <a class="pricing-perf-cta" href="#quote">詳細見積もりを依頼する</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">よくあるご質問</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">インサイドセールスとは何ですか？／弊社にインサイドセールス組織はありませんが…</div>
+        <div class="faq-a">インサイドセールスとは、電話やメールで新規アポイント獲得を担当する社内営業のことです。Revenue Platformはインサイドセールス組織がない企業でも導入可能で、外部の新規開拓チャネルとしてご利用いただけます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">マーケティング部門がない／少人数の組織でも使えますか？</div>
+        <div class="faq-a">問題ありません。「営業主導型」のご利用が多く、営業部門の新規開拓チャネルとして導入されています。詳細見積もりで貴社規模での想定をお届けします。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">マーケティング部門がアウトバウンドを持つのは抵抗感があります。</div>
+        <div class="faq-a">「アウトバウンドを内製する」のとは異なり、Revenue Platformは「外部チャネルを月予算で運用する」サービスです。広告予算と同じ感覚で運用できるため、マーケティング部門の延長として導入できます。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">メール認証設定（迷惑メール扱いを防ぐ技術設定）が未設定です。導入できますか？</div>
+        <div class="faq-a">設定の支援を弊社で行います。詳細見積もり時に「未設定」と記入いただければ、立ち上げプランに含めてご提案します。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">詳細見積もりは無料ですか？</div>
+        <div class="faq-a">無料です。フォームの入力（5分）後、24時間以内にPDFをお届けします。稟議書添付資料としてもご利用いただけます。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <h2>まずは、貴社の見積もりを受け取りませんか？</h2>
+  <p>無料・5分・24時間以内にPDF送付。<br>稟議資料としてそのまま社内で検討できます。</p>
+  <a href="#quote" class="btn btn-secondary" style="background:white;">詳細見積もりを依頼する</a>
+</section>
+
+<footer>
+  <div class="footer-links">
+    <a href="https://revenueops.jp/terms" target="_blank" rel="noopener">利用規約</a>
+    <span class="footer-sep">／</span>
+    <a href="https://magicmoment.jp/company/privacy-policy" target="_blank" rel="noopener">プライバシーポリシー</a>
+    <span class="footer-sep">／</span>
+    <a href="https://magicmoment.jp/" target="_blank" rel="noopener">会社情報</a>
+  </div>
+  <p class="footer-certs-note">当社・東京本社は情報セキュリティマネジメントシステム（ISMS）の国際規格である<br>ISO/IEC27001:2022 の認証を取得しています。</p>
+  <div class="footer-certs" aria-label="情報セキュリティ認証">
+    <img src="https://magicmoment.jp/images/ISMS/ISO_27001.webp" alt="ISO/IEC 27001:2022 JUSE-IR-000" title="ISO/IEC 27001:2022 / JUSE-IR-000" loading="lazy">
+    <img src="https://magicmoment.jp/images/ISMS/ISMSAC.webp" alt="ISMS-AC ISMS ISR005" title="ISMS-AC ISMS ISR005" loading="lazy">
+  </div>
+  <div class="footer-copyright">
+    © 2026 Magic Moment, Inc. / Revenue Platform
+  </div>
+</footer>
+
+<script>
+// ナビ：スクロールで透明→ソリッド切替
+(function() {
+  const nav = document.querySelector('.nav');
+  function onScroll() {
+    if (window.scrollY > 60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+})();
+
+function switchTab(name) {
+  document.querySelectorAll('.org-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.org-content').forEach(c => c.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('content-' + name).classList.add('active');
+}
+
+// 課金モデル選択に応じて入力欄を切替
+function onPriceModelChange() {
+  const select = document.getElementById('price-model-select');
+  if (!select) return;
+  const selected = select.value;
+  document.querySelectorAll('.revenue-input').forEach(el => {
+    el.classList.remove('active');
+    // 非表示時は入力をクリアして検証から除外
+    el.querySelectorAll('input').forEach(input => {
+      input.disabled = (el.dataset.pricemodel !== selected);
+      input.classList.remove('invalid-input');
+    });
+  });
+  if (selected) {
+    document.querySelectorAll('.revenue-input[data-pricemodel="' + selected + '"]').forEach(el => {
+      el.classList.add('active');
+      el.querySelectorAll('input').forEach(input => input.disabled = false);
+    });
+  }
+}
+
+function showStep(n) {
+  // フォームパネル切替
+  document.querySelectorAll('.form-step-panel').forEach(p => p.style.display = 'none');
+  const target = document.getElementById('step-' + n);
+  if (target) target.style.display = 'block';
+
+  // プログレスバー更新
+  document.querySelectorAll('.progress-step').forEach((s, i) => {
+    s.classList.remove('active', 'done');
+    if (i + 1 === n) s.classList.add('active');
+    else if (i + 1 < n) s.classList.add('done');
+  });
+
+  // フォーム上部へスクロール
+  const card = document.querySelector('.quote-card');
+  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ============ バリデーション ============
+// 各 .form-row 内の「必須」バッジ（.form-required）を見て、必須項目を自動判定
+function validateStep(n) {
+  const step = document.getElementById('step-' + n);
+  if (!step) return { valid: true, firstInvalid: null, invalidCount: 0 };
+
+  let valid = true;
+  let firstInvalid = null;
+  let invalidCount = 0;
+
+  const rows = step.querySelectorAll('.form-row');
+  rows.forEach(row => {
+    const isRequired = row.querySelector('.form-required');
+    if (!isRequired) return;
+
+    // 非表示の動的フィールド（revenue-input かつ active でない）はスキップ
+    if (row.classList.contains('revenue-input') && !row.classList.contains('active')) return;
+
+    // テキスト・メール・電話・数値・セレクト・テキストエリアのチェック
+    const input = row.querySelector('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea');
+    if (input) {
+      let invalid = false;
+      if (input.tagName === 'SELECT') {
+        invalid = !input.value || input.value === '選択してください';
+      } else {
+        invalid = !input.value.trim();
+      }
+      if (invalid) {
+        input.classList.add('invalid-input');
+        if (!firstInvalid) firstInvalid = input;
+        valid = false;
+        invalidCount++;
+      } else {
+        input.classList.remove('invalid-input');
+      }
+    }
+
+    // チェックボックスグループ（最低1つチェック必須）
+    const checkGroup = row.querySelector('.check-group');
+    if (checkGroup) {
+      const checked = checkGroup.querySelectorAll('input[type="checkbox"]:checked');
+      if (checked.length === 0) {
+        checkGroup.classList.add('invalid-group');
+        if (!firstInvalid) firstInvalid = checkGroup;
+        valid = false;
+        invalidCount++;
+      } else {
+        checkGroup.classList.remove('invalid-group');
+      }
+    }
+
+    // Step 5の利用規約チェックボックス（check-itemが.form-row直下）
+    const termsCheck = row.querySelector('.check-item input[type="checkbox"]');
+    if (termsCheck && !checkGroup) {
+      if (!termsCheck.checked) {
+        row.querySelector('.check-item').classList.add('invalid-group');
+        if (!firstInvalid) firstInvalid = termsCheck;
+        valid = false;
+        invalidCount++;
+      } else {
+        row.querySelector('.check-item').classList.remove('invalid-group');
+      }
+    }
+  });
+
+  return { valid, firstInvalid, invalidCount };
+}
+
+function tryNextStep(currentStep, nextStep) {
+  const { valid, firstInvalid, invalidCount } = validateStep(currentStep);
+  if (valid) {
+    hideValidationBanner();
+    showStep(nextStep);
+  } else {
+    showValidationBanner('未入力の必須項目が ' + invalidCount + ' 件あります。赤枠の項目をご入力ください。');
+    if (firstInvalid) {
+      setTimeout(() => firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+    }
+  }
+}
+
+function trySubmit() {
+  // 全Stepを順に検証
+  let totalInvalid = 0;
+  let firstInvalidStep = null;
+  let firstInvalidElement = null;
+
+  for (let n = 1; n <= 6; n++) {
+    const { valid, firstInvalid, invalidCount } = validateStep(n);
+    if (!valid) {
+      totalInvalid += invalidCount;
+      if (firstInvalidStep === null) {
+        firstInvalidStep = n;
+        firstInvalidElement = firstInvalid;
+      }
+    }
+  }
+
+  if (totalInvalid === 0) {
+    hideValidationBanner();
+    alert('（プロトタイプ）詳細見積もりリクエストを送信しました。\n\n実装時の動き：\n・自動受信メールが申込者へ即時送信\n・社内Slack #revenueops-quotes へ通知\n・営業日24時間以内にPDFをメールで返送');
+    return;
+  }
+
+  showValidationBanner('未入力の必須項目が ' + totalInvalid + ' 件あります（最初: Step ' + firstInvalidStep + '）');
+  showStep(firstInvalidStep);
+  if (firstInvalidElement) {
+    setTimeout(() => firstInvalidElement.scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+  }
+}
+
+function showValidationBanner(msg) {
+  const banner = document.getElementById('validation-banner');
+  if (banner) {
+    banner.textContent = '⚠ ' + msg;
+    banner.classList.add('show');
+    setTimeout(() => banner.classList.remove('show'), 4000);
+  }
+}
+
+function hideValidationBanner() {
+  const banner = document.getElementById('validation-banner');
+  if (banner) banner.classList.remove('show');
+}
+
+// 入力されたら赤枠を消す
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', () => el.classList.remove('invalid-input'));
+    el.addEventListener('change', () => {
+      el.classList.remove('invalid-input');
+      const checkGroup = el.closest('.check-group');
+      if (checkGroup) checkGroup.classList.remove('invalid-group');
+      const checkItem = el.closest('.check-item');
+      if (checkItem) checkItem.classList.remove('invalid-group');
+    });
+  });
+});
+
+</script>
+
+</body>
+</html>
