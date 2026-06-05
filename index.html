@@ -741,6 +741,26 @@ section { padding: 100px 32px; }
   accent-color: var(--mm-turquoise);
   cursor: pointer;
 }
+.form-row.auto-disabled .form-select,
+.form-row.auto-disabled .check-group {
+  opacity: 0.45;
+  background: var(--mm-light-beige-bright, #f0f4f7);
+  pointer-events: none;
+}
+.form-row.auto-disabled .form-required {
+  opacity: 0.4;
+}
+.auto-set-note {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: var(--mm-navy);
+  background: var(--mm-light-beige-bright, #f0f4f7);
+  border-left: 3px solid var(--mm-turquoise);
+  border-radius: 4px;
+  line-height: 1.55;
+}
 .send-info-box {
   background: var(--mm-light-beige-bright);
   border-left: 3px solid var(--mm-turquoise);
@@ -2144,7 +2164,7 @@ footer {
 
         <div class="form-row">
           <label class="form-label">ターゲットリストの主な入手方法<span class="form-required">必須</span></label>
-          <select class="form-select">
+          <select class="form-select" id="list_source_select" onchange="onListSourceChange()">
             <option value="">選択してください</option>
             <option value="crm">既存CRM・顧客データから</option>
             <option value="inbound">インバウンドリード（資料DL等）</option>
@@ -2156,20 +2176,23 @@ footer {
           <!-- 実装メモ（顧客非表示）: Revenue Platform管理画面の listQuality.source に対応 -->
         </div>
 
-        <div class="form-row">
+        <div class="form-row" id="past_approach_row">
           <label class="form-label">そのリストへの過去アプローチ経験<span class="form-required">必須</span></label>
-          <select class="form-select">
+          <select class="form-select" id="past_approach_select">
             <option value="">選択してください</option>
             <option value="none">完全に未アプローチ</option>
             <option value="some">一部にアプローチ済み</option>
             <option value="all">ほとんどアプローチ済み</option>
           </select>
+          <div class="auto-set-note" id="past_approach_note" style="display:none;">
+            弊社（Magic Moment）が提供するリストのため、<strong>未アプローチ前提</strong>で自動設定されます。
+          </div>
           <!-- 実装メモ（顧客非表示）: Revenue Platform管理画面の listQuality.pastApproach に対応 -->
         </div>
 
-        <div class="form-row">
+        <div class="form-row" id="data_fields_row">
           <label class="form-label">リストに含まれる情報項目<span class="form-required">必須</span></label>
-          <div class="check-group">
+          <div class="check-group" id="data_fields_group">
             <label class="check-item"><input type="checkbox"> メールアドレス</label>
             <label class="check-item"><input type="checkbox"> 電話番号</label>
             <label class="check-item"><input type="checkbox"> 担当者氏名</label>
@@ -2177,6 +2200,9 @@ footer {
             <label class="check-item"><input type="checkbox"> 部署</label>
             <label class="check-item"><input type="checkbox"> 企業売上</label>
             <label class="check-item"><input type="checkbox"> 企業規模</label>
+          </div>
+          <div class="auto-set-note" id="data_fields_note" style="display:none;">
+            弊社（Magic Moment）が提供するリストのため、情報項目は<strong>弊社側で設定</strong>します。
           </div>
           <!-- 実装メモ（顧客非表示）: Revenue Platform管理画面の listQuality.dataFields に対応（複数選択可） -->
         </div>
@@ -2492,6 +2518,45 @@ function switchTab(name) {
   document.getElementById('content-' + name).classList.add('active');
 }
 
+// リスト入手方法選択に応じて「過去アプローチ経験」「情報項目」を制御
+// 弊社（Magic Moment）が提供 / 未準備 の場合、顧客側は判断不能なので自動設定＋グレーアウト
+function onListSourceChange() {
+  const select = document.getElementById('list_source_select');
+  if (!select) return;
+  const mmSide = (select.value === 'purchased' || select.value === 'none');
+
+  const pastRow = document.getElementById('past_approach_row');
+  const pastSelect = document.getElementById('past_approach_select');
+  const pastNote = document.getElementById('past_approach_note');
+  const fieldsRow = document.getElementById('data_fields_row');
+  const fieldsGroup = document.getElementById('data_fields_group');
+  const fieldsNote = document.getElementById('data_fields_note');
+
+  if (mmSide) {
+    // 過去アプローチ経験 → "未アプローチ" を自動セット＆無効化
+    pastSelect.value = 'none';
+    pastSelect.disabled = true;
+    pastSelect.classList.remove('invalid-input');
+    pastRow.classList.add('auto-disabled');
+    if (pastNote) pastNote.style.display = 'block';
+    // 情報項目 → 全チェック解除＆無効化
+    fieldsGroup.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.checked = false;
+      cb.disabled = true;
+    });
+    fieldsRow.classList.add('auto-disabled');
+    fieldsGroup.classList.remove('invalid-group');
+    if (fieldsNote) fieldsNote.style.display = 'block';
+  } else {
+    pastSelect.disabled = false;
+    pastRow.classList.remove('auto-disabled');
+    if (pastNote) pastNote.style.display = 'none';
+    fieldsGroup.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.disabled = false);
+    fieldsRow.classList.remove('auto-disabled');
+    if (fieldsNote) fieldsNote.style.display = 'none';
+  }
+}
+
 // 課金モデル選択に応じて入力欄を切替
 function onPriceModelChange() {
   const select = document.getElementById('price-model-select');
@@ -2548,6 +2613,9 @@ function validateStep(n) {
 
     // 非表示の動的フィールド（revenue-input かつ active でない）はスキップ
     if (row.classList.contains('revenue-input') && !row.classList.contains('active')) return;
+
+    // 自動設定でグレーアウトされた行はスキップ（弊社提供リスト等、顧客側は判断不能なケース）
+    if (row.classList.contains('auto-disabled')) return;
 
     // テキスト・メール・電話・数値・セレクト・テキストエリアのチェック
     const input = row.querySelector('input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea');
